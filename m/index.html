@@ -69,7 +69,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#04060a;
 #hCombo{left:56px;bottom:66px;font-size:52px;color:#e9b45c;opacity:.45}
 #hCombo.hot{opacity:1;color:#ffd079;text-shadow:0 0 22px rgba(255,180,80,.55)}
 #hComboL{left:58px;bottom:42px;font-size:14px;color:rgba(240,236,227,.5)}
-#hAmmo{right:56px;bottom:48px;text-align:right}
+#hAmmo{position:absolute;right:56px;bottom:48px;text-align:right}
 #cyl{display:flex;gap:7px;justify-content:flex-end;margin-bottom:10px}
 #cyl span{display:block;width:17px;height:34px;border:1px solid rgba(233,180,92,.8);
  background:radial-gradient(circle at 50% 26%,#ffe3a6,#c8863d);box-shadow:0 0 10px rgba(233,180,92,.35)}
@@ -199,7 +199,13 @@ function layout(){
   portrait = window.innerHeight > window.innerWidth;
   const vw = portrait ? window.innerHeight : window.innerWidth;
   const vh = portrait ? window.innerWidth  : window.innerHeight;
-  SCALE = Math.max(vw / 1600, vh / 900);
+  const kFit = Math.min(vw / 1600, vh / 900);
+  const kFill = Math.max(vw / 1600, vh / 900);
+  // mostly fill the screen, but never crop more than ~60 physical px in
+  // total: on a 2.16:1 phone a pure fill would cut off the top HUD and
+  // the ammo cylinder at the bottom.
+  SCALE = Math.min(kFit + (kFill - kFit) * .35,
+                   (vw + 60) / 1600, (vh + 60) / 900);
   frame.style.transform = 'scale(' + SCALE + ')' + (portrait ? ' rotate(90deg)' : '');
   $('rotate').classList.toggle('on', portrait);
 }
