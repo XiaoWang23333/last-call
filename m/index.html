@@ -628,6 +628,13 @@ window.__CLEAR = () => {
   return window.__DBG();
 };
 window.__NEXT = () => { if (mode==='result') $('btnNext').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true})); };
+/* Visit analytics is injected only after the game is fully interactive and
+ * can therefore never block WeChat's first paint or trigger a reload. */
+window.addEventListener('load', () => setTimeout(() => {
+  try { const s=document.createElement('script'); s.async=true;
+    s.src='https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js';
+    document.head.appendChild(s); } catch(e){}
+}, 1500));
 document.body.dataset.ready='1';
 </script>
 </body></html>
